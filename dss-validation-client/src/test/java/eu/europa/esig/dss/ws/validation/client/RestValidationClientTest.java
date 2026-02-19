@@ -22,7 +22,6 @@ package eu.europa.esig.dss.ws.validation.client;
 
 import eu.europa.esig.dss.model.FileDocument;
 import eu.europa.esig.dss.ws.converter.RemoteDocumentConverter;
-import eu.europa.esig.dss.ws.dto.RemoteDocument;
 import eu.europa.esig.dss.ws.validation.dto.DataToValidateDTO;
 import eu.europa.esig.dss.ws.validation.dto.WSReportsDTO;
 import org.junit.jupiter.api.BeforeEach;
@@ -47,11 +46,10 @@ class RestValidationClientTest {
 	private static final String BASE_URL = "http://localhost:8080";
 	private RestValidationClient client;
 	private MockRestServiceServer mockServer;
-	private RestTemplate restTemplate;
 
 	@BeforeEach
 	void setUp() {
-		restTemplate = new RestTemplate();
+        RestTemplate restTemplate = new RestTemplate();
 		restTemplate.getMessageConverters().add(0, new org.springframework.http.converter.json.MappingJackson2HttpMessageConverter());
 		mockServer = MockRestServiceServer.createServer(restTemplate);
 		client = new RestValidationClient(BASE_URL, restTemplate);

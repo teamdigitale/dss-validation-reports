@@ -6,7 +6,7 @@ GUI multipiattaforma per la validazione batch delle firme digitali tramite DSS V
 
 - **Multipiattaforma**: Windows, Linux, macOS
 - **Health Check**: Verifica che il server DSS sia disponibile (non avvia/ferma il server)
-- **Input**: Cartelle origine/destinazione, data, intervallo richieste, formato report, pattern nome file
+- **Input**: URL server DSS, Directory origine/destinazione, data, filtering directory, intervallo tra le richieste, formato report, pattern nome file report
 
 ## Requisiti
 
