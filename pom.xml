@@ -53,6 +53,7 @@
 		<openpdf.version>1.3.43</openpdf.version>
 		<verapdf.version>1.28.2</verapdf.version>
 		<httpclient5.version>5.5.1</httpclient5.version>
+		<httpcore5.version>5.4.1</httpcore5.version>
 		<json-sKema.version>0.28.0</json-sKema.version>
 
 		<jakarta.xml.bind-api.version>3.0.1</jakarta.xml.bind-api.version> <!-- Version 4 requires JDK 11+ -->
@@ -167,8 +168,10 @@
 		<module>dss-validation-dto</module>
 		<module>dss-validation-server-common</module>
 		<module>dss-validation-rest-client</module>
+		<module>dss-validation-client</module>
 		<module>dss-validation-soap-client</module>
 		<module>dss-validation-rest</module>
+		<module>dss-validation-server</module>
 		<module>dss-validation-soap</module>
 		<module>dss-certificate-validation-dto</module>
 		<module>dss-certificate-validation-common</module>
@@ -975,6 +978,16 @@
 				<groupId>org.apache.httpcomponents.client5</groupId>
 				<artifactId>httpclient5</artifactId>
 				<version>${httpclient5.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.apache.httpcomponents.core5</groupId>
+				<artifactId>httpcore5</artifactId>
+				<version>${httpcore5.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.apache.httpcomponents.core5</groupId>
+				<artifactId>httpcore5-h2</artifactId>
+				<version>${httpcore5.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>org.apache.pdfbox</groupId>

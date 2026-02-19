@@ -1,0 +1,18 @@
+# DSS Validation GUI - Requirements
+# Python 3.12+
+
+# Core dependencies
+requests>=2.31.0
+python-dotenv>=1.0.0
+
+# Report generation
+openpyxl>=3.1.0  # For XLSX reports
+
+# Digital signature utilities
+PyMuPDF>=1.23.0  # For PDF signature detection (fitz)
+PyPDF2>=3.0.0  # For PDF signature detection and date extraction
+asn1crypto>=1.5.0  # For CMS/PKCS#7 parsing and timestamp extraction
+cryptography>=41.0.0  # For cryptographic operations
+
+# Optional but recommended
+lxml>=4.9.0  # For XML processing

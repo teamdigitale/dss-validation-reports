@@ -193,7 +193,13 @@ public class RemoteDocumentValidationService {
 	 * @return {@link SignedDocumentValidator}
 	 */
 	protected SignedDocumentValidator initValidator(DataToValidateDTO dataToValidate) {
+		if (dataToValidate == null || dataToValidate.getSignedDocument() == null) {
+			throw new DSSRemoteServiceException("Signed document is required");
+		}
 		DSSDocument signedDocument = RemoteDocumentConverter.toDSSDocument(dataToValidate.getSignedDocument());
+		if (signedDocument == null) {
+			throw new DSSRemoteServiceException("Signed document is required and must contain document bytes");
+		}
 		SignedDocumentValidator signedDocValidator = SignedDocumentValidator.fromDocument(signedDocument);
 		if (dataToValidate.getValidationTime() != null) {
 			signedDocValidator.setValidationTime(dataToValidate.getValidationTime());

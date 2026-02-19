@@ -2,6 +2,8 @@
 
 This is the official repository for project DSS : https://ec.europa.eu/digital-building-blocks/wikis/display/DIGITAL/Digital+Signature+Service+-++DSS. 
 
+This fork adds API for creating PDF reports of digital signatures. In validation-gui there is a local GUI for performing batch validation of digitally signed files in format PADES and CADES.
+
 # Issue Tracker
 
 Please, use the new JIRA for project is on https://ec.europa.eu/digital-building-blocks/tracker/projects/DSS/issues. 
