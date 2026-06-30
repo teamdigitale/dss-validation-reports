@@ -802,7 +802,9 @@ class DSSBatchVerifier:
             validation_date = self._prepare_validation_date(file_path)
             
             # Invia richiesta al server DSS
-            validation_result = self._send_validation_request(file_data, document_type, validation_date, self.report_type)
+            validation_result = self._send_validation_request(
+                file_data, document_type, validation_date, self.report_type, file_path.name
+            )
             
             if validation_result['success']:
                 # Aggiungi la data di validazione al risultato
@@ -1099,7 +1101,8 @@ class DSSBatchVerifier:
     
     def _send_validation_request(self, file_data: bytes, document_type: str, 
                                 validation_date: Optional[datetime.datetime], 
-                                report_type: str = "SIMPLE") -> Dict[str, Any]:
+                                report_type: str = "SIMPLE",
+                                filename: str = "signed-document") -> Dict[str, Any]:
         """Invia richiesta di validazione al server DSS con il tipo di report specificato"""
         try:
             validate_url = urljoin(self.server_url, "/api/validate")
@@ -1115,8 +1118,8 @@ class DSSBatchVerifier:
             # Costruzione payload JSON
             payload = {
                 "file": file_b64,
-                "reportType": report_type.lower(),  # es. "advanced"
-                #"filename": filename  # es. "pades-bes.pdf"
+                "reportType": report_type.lower(),
+                "filename": filename,
             }
             
             # Aggiungi data di validazione se specificata
@@ -1157,6 +1160,7 @@ class DSSBatchVerifier:
             logger.info(f"URL richiesta: {validate_url}")
             logger.info(f"Headers: {headers}")
             logger.info(f"Dimensione file: {len(file_data)} bytes")
+            logger.info(f"Nome file inviato al server: {filename}")
             logger.info(f"Tipo report richiesto: {report_type}")
             
             # Aggiungi il tipo di report agli header
