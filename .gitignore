@@ -2,6 +2,32 @@
 *.releaseBackup
 release.properties
 .*
+!validation-gui/.gitignore
 *.iml
 target
-dss-cookbook/src/test/resources/signature-pool/cache/https___www_agentschaptelecom_nl_binaries_agentschap_telecom_documenten_publicaties_2018_januari_01_digitale_statuslijst_van_vertrouwensdiensten_current_tsl_xml
+
+# Runtime caches and local artifacts (not required to build or run from sources/tests)
+tl-cache/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# validation-gui runtime output
+validation-gui/Logs/
+validation-gui/.venv/
+
+# JVM crash dumps and local logs
+hs_err_pid*
+replay_pid*
+*.log
+
+# OS-generated files
+Thumbs.db
+Desktop.ini
