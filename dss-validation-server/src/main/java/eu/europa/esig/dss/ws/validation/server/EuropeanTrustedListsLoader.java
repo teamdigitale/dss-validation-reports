@@ -25,7 +25,9 @@ import eu.europa.esig.dss.service.http.commons.FileCacheDataLoader;
 import eu.europa.esig.dss.spi.tsl.TrustedListsCertificateSource;
 import eu.europa.esig.dss.spi.x509.CertificateSource;
 import eu.europa.esig.dss.spi.x509.CommonCertificateSource;
+import eu.europa.esig.dss.tsl.function.GrantedTrustService;
 import eu.europa.esig.dss.tsl.function.OfficialJournalSchemeInformationURI;
+import eu.europa.esig.dss.tsl.function.TLPredicateFactory;
 import eu.europa.esig.dss.tsl.job.TLValidationJob;
 import eu.europa.esig.dss.tsl.source.LOTLSource;
 import org.slf4j.Logger;
@@ -70,12 +72,15 @@ public class EuropeanTrustedListsLoader {
 
 			LOTLSource europeanLOTL = new LOTLSource();
 			europeanLOTL.setUrl(EU_LOTL_URL);
-			europeanLOTL.setPivotSupport(false);
+			europeanLOTL.setPivotSupport(true);
 			europeanLOTL.setTLVersions(Arrays.asList(5, 6));
+			europeanLOTL.setLotlPredicate(TLPredicateFactory.createEULOTLPredicate());
+			europeanLOTL.setTlPredicate(TLPredicateFactory.createEUTLPredicate());
+			europeanLOTL.setTrustServicePredicate(new GrantedTrustService());
 
 			CommonCertificateSource initialCertificateSource = loadTrustedCertificatesFromJavaKeystore();
 			europeanLOTL.setCertificateSource(initialCertificateSource);
-			LOG.info("LOTL config: pivotSupport={}, trusted certs from Java keystore: {}",
+			LOG.info("LOTL config: pivotSupport={}, EU predicates enabled, trusted certs from Java keystore: {}",
 					europeanLOTL.isPivotSupport(), initialCertificateSource.getNumberOfCertificates());
 
 			europeanLOTL.setSigningCertificatesAnnouncementPredicate(
@@ -93,9 +98,10 @@ public class EuropeanTrustedListsLoader {
 
 			FileCacheDataLoader onlineLoader = new FileCacheDataLoader();
 			onlineLoader.setDataLoader(dataLoader);
+			onlineLoader.setCacheExpirationTime(0);
 			File cacheDir = new File(System.getProperty("user.dir"), "tl-cache");
 			onlineLoader.setFileCacheDirectory(cacheDir);
-			LOG.info("TL cache directory: {}", cacheDir.getAbsolutePath());
+			LOG.info("TL cache directory: {} (online refresh, cache expiration disabled)", cacheDir.getAbsolutePath());
 
 			tlValidationJob.setOnlineDataLoader(onlineLoader);
 			tlValidationJob.setListOfTrustedListSources(europeanLOTL);

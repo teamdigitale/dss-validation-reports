@@ -20,8 +20,11 @@
  */
 package eu.europa.esig.dss.ws.validation.server;
 
+import eu.europa.esig.dss.service.crl.OnlineCRLSource;
+import eu.europa.esig.dss.service.ocsp.OnlineOCSPSource;
 import eu.europa.esig.dss.spi.validation.CertificateVerifier;
 import eu.europa.esig.dss.spi.validation.CommonCertificateVerifier;
+import eu.europa.esig.dss.spi.x509.aia.DefaultAIASource;
 import eu.europa.esig.dss.ws.validation.common.RemoteDocumentValidationService;
 import eu.europa.esig.dss.ws.validation.rest.RestDocumentValidationServiceImpl;
 import org.slf4j.Logger;
@@ -52,6 +55,12 @@ public class ValidationServiceConfig {
 			verifier.setTrustedCertSources(trustedListsLoader.getTrustedListsCertificateSource());
 			LOG.info("CertificateVerifier configured with Trusted Lists: {} certificates", trustedListsLoader.getCertificateCount());
 		}
+
+		verifier.setAIASource(new DefaultAIASource());
+		verifier.setOcspSource(new OnlineOCSPSource());
+		verifier.setCrlSource(new OnlineCRLSource());
+		LOG.info("CertificateVerifier configured with online AIA, OCSP and CRL sources");
+
 		return verifier;
 	}
 
