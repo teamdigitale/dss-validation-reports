@@ -78,7 +78,7 @@
 			<dependency>
 				<groupId>org.springframework</groupId>
 				<artifactId>spring-webmvc</artifactId>
-				<version>6.2.11</version>
+				<version>6.2.19</version>
 			</dependency>
 			<!-- Override Tomcat to fix multiple CVEs (CVE-2025-55754, 48976, 48988, 48989, 55752, 55668, 46701, 49125, 49124, 61795) -->
 			<dependency>
